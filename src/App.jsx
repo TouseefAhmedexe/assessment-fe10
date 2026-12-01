@@ -5,9 +5,17 @@ import EmployeeTable from './components/EmployeeTable';
 
 function App() {
   const [employees, setEmployees] = useState([]);
+  const [editRecord, setEditRecord] = useState(null);
 
   function addEmployee(record) {
     setEmployees([...employees, { ...record, id: Date.now() }]);
+  }
+
+  function updateEmployee(record) {
+    setEmployees(
+      employees.map((emp) => (emp.id === record.id ? record : emp))
+    );
+    setEditRecord(null);
   }
 
   function deleteEmployee(id) {
@@ -15,14 +23,17 @@ function App() {
   }
 
   function editEmployee(emp) {
-    // placeholder — will be implemented in commit 6
-    console.log('edit', emp);
+    setEditRecord(emp);
   }
 
   return (
     <div className="container">
       <h1>Employee Registration</h1>
-      <EmployeeForm onSubmit={addEmployee} />
+      <EmployeeForm
+        onSubmit={addEmployee}
+        onUpdate={updateEmployee}
+        editRecord={editRecord}
+      />
       <h2>Employee Records</h2>
       <EmployeeTable
         employees={employees}

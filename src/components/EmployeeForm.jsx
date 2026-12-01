@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const departments = ['HR', 'Engineering', 'Finance', 'Marketing', 'Operations'];
 
@@ -57,10 +57,18 @@ function validate(data) {
   return errors;
 }
 
-function EmployeeForm({ onSubmit }) {
+function EmployeeForm({ onSubmit, onUpdate, editRecord }) {
   const [formData, setFormData] = useState(initialFormData);
   const [errors, setErrors] = useState({});
   const [success, setSuccess] = useState(false);
+
+  useEffect(() => {
+    if (editRecord) {
+      setFormData(editRecord);
+      setErrors({});
+      setSuccess(false);
+    }
+  }, [editRecord]);
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
@@ -88,7 +96,13 @@ function EmployeeForm({ onSubmit }) {
       return;
     }
     setErrors({});
-    onSubmit(formData);
+
+    if (editRecord) {
+      onUpdate(formData);
+    } else {
+      onSubmit(formData);
+    }
+
     setFormData(initialFormData);
     setSuccess(true);
   }
@@ -96,7 +110,9 @@ function EmployeeForm({ onSubmit }) {
   return (
     <form onSubmit={handleSubmit} className="form">
       {success && (
-        <div className="success-message">Employee registered successfully.</div>
+        <div className="success-message">
+          {editRecord ? 'Employee updated successfully.' : 'Employee registered successfully.'}
+        </div>
       )}
 
       <div className="form-group">
@@ -233,7 +249,7 @@ function EmployeeForm({ onSubmit }) {
         {errors.skills && <span className="error">{errors.skills}</span>}
       </div>
 
-      <button type="submit">Submit</button>
+      <button type="submit">{editRecord ? 'Update' : 'Submit'}</button>
     </form>
   );
 }
