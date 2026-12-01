@@ -84,3 +84,9 @@ button[type="submit"]:hover,
 button[type="button"]:hover {
   background-color: #005fa3;
 }
+
+.error {
+  color: #cc0000;
+  font-size: 13px;
+  margin-top: 4px;
+}

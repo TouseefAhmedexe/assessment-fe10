@@ -15,8 +15,51 @@ const initialFormData = {
   skills: [],
 };
 
+function validate(data) {
+  const errors = {};
+
+  if (!data.name.trim()) {
+    errors.name = 'Employee name is required.';
+  }
+
+  if (!data.email.trim()) {
+    errors.email = 'Email is required.';
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    errors.email = 'Enter a valid email address.';
+  }
+
+  if (!data.mobile.trim()) {
+    errors.mobile = 'Mobile number is required.';
+  } else if (!/^[0-9]{10,15}$/.test(data.mobile)) {
+    errors.mobile = 'Mobile must be 10 to 15 digits.';
+  }
+
+  if (!data.department) {
+    errors.department = 'Please select a department.';
+  }
+
+  if (!data.designation.trim()) {
+    errors.designation = 'Designation is required.';
+  }
+
+  if (!data.joiningDate) {
+    errors.joiningDate = 'Joining date is required.';
+  }
+
+  if (!data.gender) {
+    errors.gender = 'Please select a gender.';
+  }
+
+  if (data.skills.length === 0) {
+    errors.skills = 'Please select at least one skill.';
+  }
+
+  return errors;
+}
+
 function EmployeeForm() {
   const [formData, setFormData] = useState(initialFormData);
+  const [errors, setErrors] = useState({});
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
@@ -37,6 +80,12 @@ function EmployeeForm() {
 
   function handleSubmit(e) {
     e.preventDefault();
+    const validationErrors = validate(formData);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
     console.log(formData);
   }
 
@@ -51,6 +100,7 @@ function EmployeeForm() {
           value={formData.name}
           onChange={handleChange}
         />
+        {errors.name && <span className="error">{errors.name}</span>}
       </div>
 
       <div className="form-group">
@@ -62,6 +112,7 @@ function EmployeeForm() {
           value={formData.email}
           onChange={handleChange}
         />
+        {errors.email && <span className="error">{errors.email}</span>}
       </div>
 
       <div className="form-group">
@@ -73,6 +124,7 @@ function EmployeeForm() {
           value={formData.mobile}
           onChange={handleChange}
         />
+        {errors.mobile && <span className="error">{errors.mobile}</span>}
       </div>
 
       <div className="form-group">
@@ -90,6 +142,7 @@ function EmployeeForm() {
             </option>
           ))}
         </select>
+        {errors.department && <span className="error">{errors.department}</span>}
       </div>
 
       <div className="form-group">
@@ -101,6 +154,7 @@ function EmployeeForm() {
           value={formData.designation}
           onChange={handleChange}
         />
+        {errors.designation && <span className="error">{errors.designation}</span>}
       </div>
 
       <div className="form-group">
@@ -112,6 +166,7 @@ function EmployeeForm() {
           value={formData.joiningDate}
           onChange={handleChange}
         />
+        {errors.joiningDate && <span className="error">{errors.joiningDate}</span>}
       </div>
 
       <div className="form-group">
@@ -148,6 +203,7 @@ function EmployeeForm() {
             Other
           </label>
         </div>
+        {errors.gender && <span className="error">{errors.gender}</span>}
       </div>
 
       <div className="form-group">
@@ -166,6 +222,7 @@ function EmployeeForm() {
             </label>
           ))}
         </div>
+        {errors.skills && <span className="error">{errors.skills}</span>}
       </div>
 
       <button type="submit">Submit</button>
