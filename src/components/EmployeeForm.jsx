@@ -57,9 +57,10 @@ function validate(data) {
   return errors;
 }
 
-function EmployeeForm() {
+function EmployeeForm({ onSubmit }) {
   const [formData, setFormData] = useState(initialFormData);
   const [errors, setErrors] = useState({});
+  const [success, setSuccess] = useState(false);
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
@@ -83,14 +84,21 @@ function EmployeeForm() {
     const validationErrors = validate(formData);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      setSuccess(false);
       return;
     }
     setErrors({});
-    console.log(formData);
+    onSubmit(formData);
+    setFormData(initialFormData);
+    setSuccess(true);
   }
 
   return (
     <form onSubmit={handleSubmit} className="form">
+      {success && (
+        <div className="success-message">Employee registered successfully.</div>
+      )}
+
       <div className="form-group">
         <label htmlFor="name">Employee Name</label>
         <input

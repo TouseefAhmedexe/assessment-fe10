@@ -90,3 +90,13 @@ button[type="button"]:hover {
   font-size: 13px;
   margin-top: 4px;
 }
+
+.success-message {
+  background-color: #e6f4ea;
+  color: #2d6a2d;
+  border: 1px solid #a3d9a5;
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
