@@ -100,3 +100,45 @@ button[type="button"]:hover {
   margin-bottom: 16px;
   font-size: 14px;
 }
+
+h2 {
+  margin: 36px 0 16px;
+  font-size: 22px;
+}
+
+.no-records {
+  font-size: 14px;
+  color: #666;
+}
+
+.emp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: #fff;
+}
+
+.emp-table th,
+.emp-table td {
+  border: 1px solid #ddd;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.emp-table th {
+  background-color: #0077cc;
+  color: #fff;
+}
+
+.emp-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.btn-delete {
+  margin-left: 8px;
+  background-color: #cc0000;
+}
+
+.btn-delete:hover {
+  background-color: #a30000;
+}
